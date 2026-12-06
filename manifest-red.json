@@ -1,0 +1,27 @@
+{
+ "id": "./app-red.html",
+ "name": "جدول التمارين",
+ "short_name": "التمارين",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./app-red.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#000000",
+ "theme_color": "#B91C1C",
+ "icons": [
+  {
+   "src": "icon-red-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-red-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
