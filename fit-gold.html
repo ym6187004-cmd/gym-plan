@@ -171,31 +171,31 @@ function wsum(w){return (w.ord||WD).map(function(x){var l=[];w.days[x[0]].m.forE
 function csv(){var R=[['الأسبوع','اليوم','العضلة','التمرين','الجولات','العدات','الوزن','الراحة','تم']];S.ar.concat([S.wk]).forEach(function(w){D.forEach(function(x){w.days[x[0]].m.forEach(function(g){g.ex.forEach(function(e){if(e.n)R.push([w.start+(w.dl?' (تخفيف)':''),x[1],g.n,e.n,e.s,e.r,e.w,e.t,e.d?1:0])})})})});
  var t='\ufeff'+R.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
  cp(t);try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='gym.csv';a.click()}catch(e){}toast('تم نسخ بيانات CSV')}
-async function menuAct(k){
+function menuAct(k){
  if(k=='set')sheet('⚙️ الإعدادات',setHtml());
  else if(k=='prog')sheet('📈 التقدّم',prog());
  else if(k=='body')sheet('⚖️ القياسات',bodyHtml());
  else if(k=='ph')sheet('📷 صور التقدّم',phHtml());
  else if(k=='ar')sheet('📚 الأرشيف',S.ar.length?S.ar.slice().reverse().map(function(w){return '<details class="pr"><summary>'+w.start+(w.dl?' • تخفيف':'')+'</summary>'+wsum(w)+'</details>'}).join(''):'<p>لا توجد أسابيع محفوظة بعد</p>');
- else if(k=='nw'){if((await ask('سيُحفظ هذا الأسبوع في الأرشيف ويبدأ أسبوع جديد بنفس التمارين. متابعة؟'))){S.ar.push(S.wk);var n=JSON.parse(JSON.stringify(S.wk));n.start=today();n.dl=0;D.forEach(function(x){n.days[x[0]].m.forEach(function(g){g.ex.forEach(function(e){e.d=0})})});S.wk=n;save();$('sh').hidden=true;render();toast('بدأ أسبوع جديد')}}
+ else if(k=='nw'){ask('سيُحفظ هذا الأسبوع في الأرشيف ويبدأ أسبوع جديد بنفس التمارين. متابعة؟',function(){S.ar.push(S.wk);var n=JSON.parse(JSON.stringify(S.wk));n.start=today();n.dl=0;D.forEach(function(x){n.days[x[0]].m.forEach(function(g){g.ex.forEach(function(e){e.d=0})})});S.wk=n;save();$('sh').hidden=true;render();toast('بدأ أسبوع جديد')});}
  else if(k=='mode')sheet('🔀 نمط الأيام',modeHtml());
  else if(k=='dl'){S.wk.dl=S.wk.dl?0:1;save();render();$('sh').hidden=true;toast(S.wk.dl?'هذا الأسبوع أسبوع تخفيف':'أُلغي أسبوع التخفيف')}
  
  else if(k=='bk'){var j=JSON.stringify(S);cp(j).then(function(ok){ok?toast('تم نسخ النسخة الاحتياطية، الصقها في ملاحظاتك'):askT('انسخ هذا النص:',j)})}
- else if(k=='rs'){var t=(await askT('الصق النسخة الاحتياطية:',''));if(t){try{var o=JSON.parse(t);if(!o.wk)throw 0;S=o;D=S.wk.ord||WD;cur=S.wk.ord?Math.min(S.wk.cur||0,D.length-1):(new Date().getDay()+1)%7;save();$('sh').hidden=true;render();toast('تمت الاستعادة')}catch(e){toast('النص غير صالح')}}}
- else if(k=='rm'){if((await ask('سيتم مسح كل بياناتك نهائياً. متابعة؟'))){try{localStorage.removeItem(K);localStorage.removeItem(PK)}catch(e){}mem=null;S=fresh();D=WD;cur=(new Date().getDay()+1)%7;save();$('sh').hidden=true;render();toast('تم المسح')}}}
-document.addEventListener('click',async function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,c=b.closest('.ex'),d=day(),x=c&&d.m[c.dataset.m].ex[c.dataset.i];
+ else if(k=='rs'){askT('الصق النسخة الاحتياطية:','',function(t){if(t){try{var o=JSON.parse(t);if(!o.wk)throw 0;S=o;D=S.wk.ord||WD;cur=S.wk.ord?Math.min(S.wk.cur||0,D.length-1):(new Date().getDay()+1)%7;save();$('sh').hidden=true;render();toast('تمت الاستعادة')}catch(e){toast('النص غير صالح')}}});}
+ else if(k=='rm'){ask('سيتم مسح كل بياناتك نهائياً. متابعة؟',function(){try{localStorage.removeItem(K);localStorage.removeItem(PK)}catch(e){}mem=null;S=fresh();D=WD;cur=(new Date().getDay()+1)%7;save();$('sh').hidden=true;render();toast('تم المسح')});}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,c=b.closest('.ex'),d=day(),x=c&&d.m[c.dataset.m].ex[c.dataset.i];
  if(a=='x')$('sh').hidden=true;
  else if(a=='day'){cur=+b.dataset.i;render()}
  else if(a=='done'){x.d=x.d?0:1;save();render();if(x.d&&tmm()=='g')startT(parseInt(x.t)||S.rs)}
  else if(a=='ss'){x.ss=x.ss?0:1;save();render()}
- else if(a=='del'){if((await ask('حذف هذا التمرين؟'))){d.m[c.dataset.m].ex.splice(c.dataset.i,1);save();render()}}
+ else if(a=='del'){ask('حذف هذا التمرين؟',function(){d.m[c.dataset.m].ex.splice(c.dataset.i,1);save();render()});}
  else if(a=='add'){d.m[b.dataset.m].ex.push(ex());save();render()}
  else if(a=='addm'){d.m.push(mg());save();render()}
- else if(a=='delm'){if((await ask('حذف هذه العضلة مع تمارينها؟'))){d.m.splice(+b.dataset.m,1);save();render()}}
+ else if(a=='delm'){ask('حذف هذه العضلة مع تمارينها؟',function(){d.m.splice(+b.dataset.m,1);save();render()});}
  else if(a=='t')sheet('⏱ المؤقت',tmHtml());
  else if(a=='ad'){var id='d'+Date.now().toString(36);D.push([id,'يوم '+(D.length+1),'💪']);S.wk.days[id]={m:[mg(),mg()],cT:'',cD:'',nt:''};cur=D.length-1;save();render()}
- else if(a=='dd'){if(D.length<2)toast('يجب أن يبقى يوم واحد على الأقل');else if((await ask('حذف هذا اليوم مع تمارينه؟'))){delete S.wk.days[D[cur][0]];D.splice(cur,1);cur=Math.min(cur,D.length-1);S.wk.cur=cur;save();render()}}
+ else if(a=='dd'){if(D.length<2)toast('يجب أن يبقى يوم واحد على الأقل');else ask('حذف هذا اليوم مع تمارينه؟',function(){delete S.wk.days[D[cur][0]];D.splice(cur,1);cur=Math.min(cur,D.length-1);S.wk.cur=cur;save();render()});}
  else if(a=='fin'){d.last=today();cur=(cur+1)%D.length;S.wk.cur=cur;save();render();toast('أحسنت! اليوم التالي: '+D[cur][1])}
  else if(a=='sw')swM(b.dataset.v);
  else if(a=='et'){EX=x;sheet('⏱ مؤقت التمرين',etHtml(x));edu()}
@@ -260,9 +260,9 @@ render();
 
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
-function dlg(msg,inp,val){return new Promise(function(res){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px';var b=document.createElement('div');b.style.cssText='width:100%;max-width:340px;background:#101216;color:#fff;border:1px solid var(--a,#fff);border-radius:16px;padding:18px;font-family:inherit;text-align:center;direction:rtl';var p=document.createElement('p');p.textContent=msg;p.style.cssText='margin-bottom:12px;line-height:1.7;font-size:15px';b.appendChild(p);var t=null;if(inp){t=document.createElement('textarea');t.value=val||'';t.rows=5;t.style.cssText='width:100%;margin-bottom:12px;background:#000;color:#fff;border:1px solid #555;border-radius:10px;padding:8px;font-size:14px;direction:ltr;-webkit-text-fill-color:#fff';b.appendChild(t)}var r=document.createElement('div');r.style.cssText='display:flex;gap:10px';function mk(l,v){var x=document.createElement('button');x.textContent=l;x.style.cssText='flex:1;padding:10px;border-radius:10px;border:1px solid var(--a,#fff);background:transparent;color:#fff;-webkit-text-fill-color:#fff;font:inherit;font-size:15px';x.onclick=function(){document.body.removeChild(o);res(v==1?(inp?t.value:true):(inp?null:false))};r.appendChild(x)}mk('موافق',1);mk('إلغاء',0);b.appendChild(r);o.appendChild(b);document.body.appendChild(o);if(t){t.focus();t.select()}})}
-function ask(m){return dlg(m,0)}
-function askT(m,v){return dlg(m,1,v)}
+function dlg(msg,inp,val,cb){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px';var b=document.createElement('div');b.style.cssText='width:100%;max-width:340px;background:#101216;color:#fff;border:1px solid var(--a,#fff);border-radius:16px;padding:18px;font-family:inherit;text-align:center;direction:rtl';var p=document.createElement('p');p.textContent=msg;p.style.cssText='margin-bottom:12px;line-height:1.7;font-size:15px';b.appendChild(p);var t=null;if(inp){t=document.createElement('textarea');t.value=val||'';t.rows=5;t.style.cssText='width:100%;margin-bottom:12px;background:#000;color:#fff;border:1px solid #555;border-radius:10px;padding:8px;font-size:14px;direction:ltr;-webkit-text-fill-color:#fff';b.appendChild(t)}var r=document.createElement('div');r.style.cssText='display:flex;gap:10px';function mk(l,ok){var x=document.createElement('button');x.textContent=l;x.style.cssText='flex:1;padding:10px;border-radius:10px;border:1px solid var(--a,#fff);background:transparent;color:#fff;-webkit-text-fill-color:#fff;font:inherit;font-size:15px';x.onclick=function(){document.body.removeChild(o);if(ok&&cb)cb(inp?t.value:true)};r.appendChild(x)}mk('موافق',1);mk('إلغاء',0);b.appendChild(r);o.appendChild(b);document.body.appendChild(o);if(t){t.focus();t.select()}}
+function ask(m,cb){dlg(m,0,'',cb)}
+function askT(m,v,cb){dlg(m,1,v,cb)}
 </script>
 </body>
 </html>
