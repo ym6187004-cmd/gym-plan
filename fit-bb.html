@@ -69,7 +69,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--a);background:transp
 #lockmsg{min-height:22px;margin-top:12px;font-size:13px;color:#ffb4b4}
 </style><meta name="theme-color" content="#000000"><link rel="manifest" href="fit-m-bb.json"><link rel="icon" type="image/png" href="fit-i-blue-192.png"><link rel="apple-touch-icon" href="fit-i-blue-192.png">
 </head><body>
-<div id="lock"><div class="box"><h2>🔒 أدخل كود التفعيل</h2><p>الكود وصلك مع عملية الشراء. تدخله مرة واحدة فقط على هذا الهاتف.</p><input id="lockinp" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button id="lockbtn" type="button">تفعيل</button><div id="lockmsg"></div></div></div>
+<div id="lock"><div class="box"><h2>🔒 أدخل كود التفعيل</h2><p>الكود وصلك مع عملية الشراء. تدخله مرة واحدة فقط على هذا الهاتف.</p><input id="lockinp" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button id="lockbtn" type="button">تفعيل</button><div id="lockmsg"></div><div id="ver" style="font-size:11px;opacity:.6;margin-top:10px;direction:ltr"></div><script>(function(){var m=/Chrome\/(\d+)/.exec(navigator.userAgent);document.getElementById('ver').textContent='WebView '+(m?m[1]:'?');window.onerror=function(a,b,c){document.getElementById('lockmsg').textContent='خطأ: '+a+' سطر '+c;return false}})();</script></div></div>
 
 
 <div class="wrap">
@@ -162,7 +162,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
   if(saved&&ok(saved))unlock();
   else{
     function tryCode(){
-      var code=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      msg.textContent='جارٍ التحقق...';var code=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
       if(code.length!==12){msg.textContent='الكود غير مكتمل';return}
       if(!window.crypto||!crypto.subtle){msg.textContent='افتح الرابط من متصفح Chrome';return}
       sha(code).then(function(x){

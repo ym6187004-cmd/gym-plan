@@ -86,7 +86,7 @@ details p{margin:6px 0;font-size:13px}
 <meta name="theme-color" content="#040508"><link rel="manifest" href="fit-m-gold.json"><link rel="icon" type="image/png" href="fit-i-gold-192.png"><link rel="apple-touch-icon" href="fit-i-gold-192.png">
 </head>
 <body>
-<div id="lock"><div class="box"><h2>🔒 أدخل كود التفعيل</h2><p>الكود وصلك مع عملية الشراء. تدخله مرة واحدة فقط على هذا الهاتف.</p><input id="lockinp" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button id="lockbtn" type="button">تفعيل</button><div id="lockmsg"></div></div></div>
+<div id="lock"><div class="box"><h2>🔒 أدخل كود التفعيل</h2><p>الكود وصلك مع عملية الشراء. تدخله مرة واحدة فقط على هذا الهاتف.</p><input id="lockinp" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button id="lockbtn" type="button">تفعيل</button><div id="lockmsg"></div><div id="ver" style="font-size:11px;opacity:.6;margin-top:10px;direction:ltr"></div><script>(function(){var m=/Chrome\/(\d+)/.exec(navigator.userAgent);document.getElementById('ver').textContent='WebView '+(m?m[1]:'?');window.onerror=function(a,b,c){document.getElementById('lockmsg').textContent='خطأ: '+a+' سطر '+c;return false}})();</script></div></div>
 
 <header><div class="hd"><div class="bd"><div class="logo" role="img" aria-label="GYM PRO"></div><div><b class="lg">GYM PRO</b><small id="wi"></small></div></div><div class="hb"><button class="ib2" id="tg" data-a="t">⏱</button><button class="ib2" data-a="menu">☰</button></div></div><nav class="tabs" id="tabs"></nav></header>
 <main id="main"></main>
@@ -244,7 +244,7 @@ render();
   if(saved&&ok(saved))unlock();
   else{
     function tryCode(){
-      var code=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      msg.textContent='جارٍ التحقق...';var code=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
       if(code.length!==12){msg.textContent='الكود غير مكتمل';return}
       if(!window.crypto||!crypto.subtle){msg.textContent='افتح الرابط من متصفح Chrome';return}
       sha(code).then(function(x){
